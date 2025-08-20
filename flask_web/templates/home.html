@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home | Smart Irrigation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='images/aqua_grow_logo.png') }}" height="30px" alt="Logo" class="logo">
+            <span class="logo-text">Aqua Grow</span>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a> |
+            <a href="{{ url_for('dashboard') }}" class="{{ 'active' if active_page == 'dashboard' else '' }}">Dashboard</a>|
+            <a href="{{ url_for('notifications') }}">Notifications</a> |
+            <a href="{{ url_for('profile') }}">Profile</a> |
+            <a href="{{ url_for('logout') }}" id="logoutLink">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Welcome to Aqua Grow</h1>
+        <p>A Smarter Way to Irrigate</p><br>
+        <div class="dropdown-container">
+            <label for="crop-select">Select Crop: </label>
+            <select id="crop-select" name="selected_crop">
+                <option value="Barley" {% if selected_crop == 'Barley' %}selected{% endif %}>Barley</option>
+                <option value="Cotton" {% if selected_crop == 'Cotton' %}selected{% endif %}>Cotton</option>
+                <option value="Corn" {% if selected_crop == 'Corn' %}selected{% endif %}>Corn</option>
+                <option value="Potato" {% if selected_crop == 'Potato' %}selected{% endif %}>Potato</option>
+                <option value="Rice" {% if selected_crop == 'Rice' %}selected{% endif %}>Rice</option>
+                <option value="Sorghum" {% if selected_crop == 'Sorghum' %}selected{% endif %}>Sorghum</option>
+                <option value="Soybean" {% if selected_crop == 'Soybean' %}selected{% endif %}>Soybean</option>
+                <option value="Sugarcane" {% if selected_crop == 'Sugarcane' %}selected{% endif %}>Sugarcane</option>
+                <option value="Tomato" {% if selected_crop == 'Tomato' %}selected{% endif %}>Tomato</option>
+                <option value="Wheat" {% if selected_crop == 'Wheat' %}selected{% endif %}>Wheat</option>
+            </select>
+        </div>
+
+        <div class="card-grid">
+            <div class="card"><h2>Soil Moisture</h2><p>{{ moisture }}%</p></div>
+            <div class="card"><h2>Temperature</h2><p>{{ temperature }}%</p></div>
+            <div class="card"><h2>Humidity</h2><p>{{ humidity }}%</p></div>
+            <div class="card"><h2>Weather</h2><p>{{ weather }}</p></div>
+        </div><br><br>
+
+                
+        <div class="toggle-container">
+            <label for="irrigationToggle"><b style="font-size: 25px;">Irrigation Status:</b></label>
+            <label class="switch">
+            <input type="checkbox" id="irrigationToggle" {% if irrigation %}checked{% endif %} onchange="toggleIrrigation(this)">
+            <span class="slider"></span>
+            </label>
+            <span class="status" id="statusText">OFF</span>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script>
+        // Your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyB46bDIiXw3Jn-xNcPf1AtiPEFWRzIc_po",
+            authDomain: "aqua-grow-7f813.firebaseapp.com",
+            databaseURL: "https://aqua-grow-7f813-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "aqua-grow-7f813",
+            storageBucket: "aqua-grow-7f813.firebasestorage.app",
+            messagingSenderId: "766228666831",
+            appId: "1:766228666831:web:7a7ef4099984e297209aba",
+            measurementId: "G-8DC44REZ3N"
+            };
+      
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+      </script>
+      
+    <script>
+        document.getElementById("crop-select").addEventListener("change", function() {
+            const selectedCrop = this.value;
+
+            fetch("/set-crop", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ crop: selectedCrop })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data.message);
+            });
+        });
+    
+        window.onload = function () {
+        const toggle = document.getElementById("irrigationToggle");
+        const statusText = document.getElementById("statusText");
+
+        const isOn = JSON.parse('{{ irrigation | tojson }}');  
+        toggle.checked = isOn;
+        statusText.textContent = isOn ? "ON" : "OFF";
+
+        toggle.addEventListener("change", function () {
+            const isChecked = toggle.checked;
+            const confirmMessage = isChecked ? "Are you sure you want to turn ON the pump?" : "Are you sure you want to turn OFF the pump?";
+
+            // Show the confirmation dialog
+            const confirmAction = confirm(confirmMessage);
+
+            if (confirmAction) {
+                statusText.textContent = isChecked ? "ON" : "OFF";
+
+                // If confirmed, update the pump status in Firebase
+                fetch("/toggle")
+                    .catch(error => {
+                        console.error("Toggle failed:", error);
+                    });
+            } else {
+                // If canceled, revert the toggle to its previous state
+                toggle.checked = !isChecked;
+            }
+        });
+    };
+
+        function toggleIrrigation() {
+            const isOn = checkbox.checked;
+            firebase.database().ref('SmartIrrigationSystem/PumpStatus').set(isOn ? false : true)
+            .then(() => {
+                console.log("Pump status updated to:", isOn ? "ON" : "OFF");
+            })
+            .catch((error) => {
+                console.error("Error updating pump status:", error);
+            });
+        }
+
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const logoutLink = document.getElementById("logoutLink");
+            if (logoutLink) {
+                logoutLink.addEventListener("click", function(event) {
+                    const confirmLogout = confirm("Are you sure you want to logout?");
+                    if (!confirmLogout) {
+                        event.preventDefault();
+                    }
+                });
+            }
+        });
+    </script>
+    
+</body>
+</html>

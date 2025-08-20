@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Smart Irrigation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      
+        .input-icon {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .input-icon i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgb(56,142,60);
+        }
+        .input-icon input {
+            padding-left: 35px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2 style="font-size: 30px;">Login</h2>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            <div class="input-icon">
+                <i class="fas fa-user fa-lg"></i>
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="input-icon">
+                <i class="fas fa-lock fa-lg" ></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit">Login</button><br><br>
+        </form>
+    </div>
+</body>
+</html>
+

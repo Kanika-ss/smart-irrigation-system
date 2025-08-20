@@ -1,0 +1,46 @@
+Model,Accuracy,Classification Report,Confusion Matrix
+RandomForest,0.97,"              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97       292
+           1       0.96      0.98      0.97       308
+
+    accuracy                           0.97       600
+   macro avg       0.97      0.97      0.97       600
+weighted avg       0.97      0.97      0.97       600
+","[[281, 11], [7, 301]]"
+XGBoost,0.9683333333333334,"              precision    recall  f1-score   support
+
+           0       0.97      0.96      0.97       292
+           1       0.96      0.97      0.97       308
+
+    accuracy                           0.97       600
+   macro avg       0.97      0.97      0.97       600
+weighted avg       0.97      0.97      0.97       600
+","[[281, 11], [8, 300]]"
+LogisticRegression,0.965,"              precision    recall  f1-score   support
+
+           0       0.97      0.96      0.96       292
+           1       0.96      0.97      0.97       308
+
+    accuracy                           0.96       600
+   macro avg       0.97      0.96      0.96       600
+weighted avg       0.97      0.96      0.96       600
+","[[279, 13], [8, 300]]"
+NeuralNetwork,0.965,"              precision    recall  f1-score   support
+
+           0       0.97      0.96      0.96       292
+           1       0.96      0.97      0.97       308
+
+    accuracy                           0.96       600
+   macro avg       0.97      0.96      0.96       600
+weighted avg       0.97      0.96      0.96       600
+","[[280, 12], [9, 299]]"
+Stacking,0.97,"              precision    recall  f1-score   support
+
+           0       0.98      0.96      0.97       292
+           1       0.96      0.98      0.97       308
+
+    accuracy                           0.97       600
+   macro avg       0.97      0.97      0.97       600
+weighted avg       0.97      0.97      0.97       600
+","[[281, 11], [7, 301]]"

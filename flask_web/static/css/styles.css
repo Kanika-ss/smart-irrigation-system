@@ -1,0 +1,242 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #eef4fb;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 70px;
+    height: 36px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 34px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 28px;
+    width: 28px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: #4caf50;
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(34px);
+  }
+
+  .status {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+  }
+
+
+ nav {
+    background-color: rgb(56, 142, 60);
+    padding: 15px 30px;
+    color: white;
+    position: sticky;
+    top: 0;
+
+    display: flex; /* Flexbox layout */
+    justify-content: space-between; /* Logo on the left, links on the right */
+    align-items: center; /* Vertically center items */
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-right: 10px;
+}
+
+.logo-text {
+    font-family: 'Pacifico', cursive;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a.active {
+    text-decoration: underline; /* Optional: highlight active page */
+}
+
+
+.dropdown-container {
+    margin: 10px 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+}
+
+.dropdown-container label {
+    font-weight: 600;
+    color: #333;
+}
+
+.dropdown-container select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    font-size: 15px;
+    color: #333;
+    transition: border-color 0.3s ease;
+}
+
+.dropdown-container select:focus {
+    outline: none;
+    border-color: #3da9fc;
+    box-shadow: 0 0 4px rgba(61, 169, 252, 0.4);
+    background-color: #fff;
+}
+
+
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.card-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap; /* Force a single row */
+    gap: 20px;
+    overflow-x: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    width: 180px;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    color: #003366;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.on {
+    color: green;
+}
+
+.off {
+    color: red;
+}
+
+.toggle-btn {
+    margin-top: 30px;
+    padding: 12px 24px;
+    font-size: 16px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.toggle-btn:hover {
+    background: #0056b3;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 150px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.login-container input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.login-container button {
+    padding: 10px 175px;
+    background: rgb(56,142,60);
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 20px;
+}
+
+.error {
+    color: red;
+}
+
+
+
+.nav-links a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.charts-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.charts-container > div {
+    flex: 1 1 45%;
+}
